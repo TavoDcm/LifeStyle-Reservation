@@ -1,0 +1,200 @@
+<main class="booking-page">
+  <section class="booking-header">
+    <div class="header-line"></div>
+    <div>
+      <h1>Completa tu Reserva</h1>
+      <p>
+        Selecciona el servicio que deseas, tu profesional de confianza y el horario que
+        mejor se adapta a tu ritmo de vida en Guatemala.
+      </p>
+    </div>
+  </section>
+
+  <section class="booking-layout">
+    <div class="booking-left">
+      <div class="section-title">
+        <span>1</span>
+        <h2>Elige un Servicio</h2>
+      </div>
+
+      <div class="service-list">
+        <article class="service-card active">
+          <div class="service-icon">✂</div>
+          <div>
+            <h3>Corte de Cabello Premium</h3>
+            <p>45 min · Q150</p>
+          </div>
+          <span class="check">✓</span>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon muted">🏋</div>
+          <div>
+            <h3>Sesión de Entrenamiento Personal</h3>
+            <p>60 min · Q200</p>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon muted">✦</div>
+          <div>
+            <h3>Tratamiento Facial Hidratante</h3>
+            <p>50 min · Q350</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-title professionals-title">
+        <span>2</span>
+        <h2>Selecciona a tu Profesional</h2>
+      </div>
+
+      <div class="professionals">
+        <article class="professional-card active">
+          <div class="professional-photo">CM</div>
+          <h3>Carlos Méndez</h3>
+          <p>Estilista Senior</p>
+        </article>
+
+        <article class="professional-card">
+          <div class="professional-photo second">AR</div>
+          <h3>Ana Lucía Ruiz</h3>
+          <p>Coach Fitness</p>
+        </article>
+
+        <article class="professional-card">
+          <div class="professional-photo third">RE</div>
+          <h3>Roberto Estrada</h3>
+          <p>Terapeuta de Spa</p>
+        </article>
+      </div>
+
+      <div class="location-card">
+        <div class="location-icon">📍</div>
+        <div>
+          <h3>Ubicación Central</h3>
+          <p>
+            Ciudad de Guatemala, Zona 10. Contamos con parqueo privado gratuito para
+            nuestros clientes.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-right">
+      <section class="calendar-card">
+        <div class="calendar-header">
+          <div>
+            <span class="step">3</span>
+            <h2>Fecha y Horario</h2>
+          </div>
+          <p>15 de Octubre, 2024</p>
+        </div>
+
+        <div class="date-time-grid">
+          <div class="calendar">
+            <div class="calendar-title">
+              <span>📅 Mes de Octubre</span>
+            </div>
+
+            <div class="calendar-week">
+              <span>L</span>
+              <span>M</span>
+              <span>M</span>
+              <span>J</span>
+              <span>V</span>
+              <span>S</span>
+              <span>D</span>
+            </div>
+
+            <div class="calendar-days">
+              <span></span>
+              <span>1</span>
+              <span>2</span>
+              <span>3</span>
+              <span>4</span>
+              <span>5</span>
+              <span>6</span>
+              <span>7</span>
+              <span>8</span>
+              <span>9</span>
+              <span>10</span>
+              <span>11</span>
+              <span>12</span>
+              <span>13</span>
+              <span>14</span>
+              <span class="selected">15</span>
+              <span>16</span>
+              <span>17</span>
+              <span>18</span>
+              <span>19</span>
+              <span>20</span>
+              <span>21</span>
+              <span>22</span>
+              <span>23</span>
+              <span>24</span>
+              <span>25</span>
+              <span>26</span>
+              <span>27</span>
+              <span>28</span>
+              <span>29</span>
+              <span>30</span>
+              <span>31</span>
+            </div>
+          </div>
+
+          <div class="hours">
+            <div class="hours-title">⏰ Horas Disponibles</div>
+
+            <div class="hour-grid">
+              <button class="available">08:00 AM</button>
+              <button class="occupied">09:00 AM</button>
+              <button class="available">10:00 AM</button>
+              <button class="available">11:00 AM</button>
+              <button class="selected-hour">12:00 PM</button>
+              <button class="available">02:00 PM</button>
+              <button class="available">03:00 PM</button>
+              <button class="occupied">04:00 PM</button>
+              <button class="available">05:00 PM</button>
+            </div>
+
+            <small>* Todos los horarios se muestran en hora local de Guatemala.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="summary-card">
+        <div class="summary-header">
+          <h2>Resumen de tu cita</h2>
+          <strong>Total Estimado Q150</strong>
+        </div>
+
+        <div class="summary-grid">
+          <div>
+            <span>Servicio</span>
+            <p>Corte de Cabello Premium</p>
+          </div>
+
+          <div>
+            <span>Profesional</span>
+            <p>Carlos Méndez</p>
+          </div>
+
+          <div>
+            <span>Fecha y hora</span>
+            <p>15 de Octubre, 2024 · 12:00 PM</p>
+          </div>
+        </div>
+
+        <div class="auto-confirm">
+          <span>✓</span>
+          Confirmación automática garantizada
+        </div>
+
+        <a routerLink="/confirmacion" class="confirm-button">
+          Confirmar Reserva →
+        </a>
+      </section>
+    </div>
+  </section>
+</main>

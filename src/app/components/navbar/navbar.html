@@ -1,0 +1,20 @@
+<header class="navbar">
+  <div class="nav-container">
+    <a routerLink="/" class="logo">
+      <span class="logo-icon">✓</span>
+      <span>LifeStyle Reservation</span>
+    </a>
+
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a routerLink="/reservar" routerLinkActive="active">Reservar</a>
+      <a routerLink="/disponibilidad" routerLinkActive="active">Disponibilidad</a>
+      <a routerLink="/resenas" routerLinkActive="active">Reseñas</a>
+    </nav>
+
+    <div class="nav-right">
+      <a href="#" class="help">Ayuda</a>
+      <div class="avatar"></div>
+    </div>
+  </div>
+</header>

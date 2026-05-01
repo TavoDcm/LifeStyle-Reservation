@@ -1,0 +1,313 @@
+.availability-page {
+  background: #f8f9fa;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.availability-header {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 28px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.label {
+  color: #1e88e5;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.availability-header h1 {
+  font-size: 36px;
+  color: #2d2d2d;
+  margin: 8px 0 10px;
+}
+
+.availability-header p {
+  color: #6c757d;
+  max-width: 650px;
+  line-height: 1.6;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-actions span {
+  background: white;
+  border: 1px solid #e3eaf0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: #2d2d2d;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.header-actions button,
+.save-button {
+  border: none;
+  background: #1e88e5;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(30, 136, 229, 0.2);
+}
+
+.day-tabs {
+  max-width: 1180px;
+  margin: 0 auto 24px;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: 46px repeat(7, 1fr) 46px;
+  gap: 8px;
+}
+
+.day-tabs button {
+  background: white;
+  border: 1px solid #e3eaf0;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  color: #2d2d2d;
+  cursor: pointer;
+}
+
+.day-tabs button.active {
+  background: #1e88e5;
+  color: white;
+  border-color: #1e88e5;
+}
+
+.day-tabs .arrow {
+  font-size: 22px;
+  color: #1e88e5;
+}
+
+.availability-layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr;
+  gap: 28px;
+}
+
+.schedule-card,
+.summary-card,
+.suggestions {
+  background: white;
+  border: 1px solid #e3eaf0;
+  border-radius: 18px;
+  box-shadow: 0 16px 36px rgba(18, 60, 105, 0.08);
+}
+
+.schedule-card {
+  padding: 28px;
+}
+
+.schedule-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 20px;
+}
+
+.schedule-header h2 {
+  color: #2d2d2d;
+  font-size: 24px;
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.legend span {
+  color: #6c757d;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.available-dot {
+  background: #28a745;
+}
+
+.occupied-dot {
+  background: #adb5bd;
+}
+
+.blocked-dot {
+  background: #dc3545;
+}
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.time-slot {
+  border-radius: 14px;
+  padding: 18px;
+  border: 1px solid #e3eaf0;
+  cursor: pointer;
+}
+
+.time-slot strong {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.time-slot span {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.time-slot.available {
+  background: #f0fff9;
+  border-color: #bdebd9;
+}
+
+.time-slot.available strong,
+.time-slot.available span {
+  color: #198754;
+}
+
+.time-slot.occupied {
+  background: #f1f3f5;
+}
+
+.time-slot.occupied strong,
+.time-slot.occupied span {
+  color: #adb5bd;
+}
+
+.time-slot.blocked {
+  background: #fff1f1;
+  border-color: #ffd0d0;
+}
+
+.time-slot.blocked strong,
+.time-slot.blocked span {
+  color: #dc3545;
+}
+
+.summary-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.summary-card {
+  padding: 24px;
+}
+
+.summary-card h2 {
+  color: #2d2d2d;
+  margin-bottom: 8px;
+}
+
+.summary-card p {
+  color: #6c757d;
+  margin-bottom: 18px;
+}
+
+.summary-item {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.summary-item span {
+  color: #6c757d;
+  font-weight: 700;
+}
+
+.summary-item strong {
+  color: #2d2d2d;
+  font-size: 20px;
+}
+
+.blocked-info {
+  background: #fff1f1;
+}
+
+.blocked-info span,
+.blocked-info strong {
+  color: #dc3545;
+}
+
+.tip {
+  background: #eef8ff;
+  color: #1e88e5;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 16px 0;
+}
+
+.save-button {
+  width: 100%;
+}
+
+.suggestions {
+  padding: 22px;
+}
+
+.suggestions h3 {
+  color: #2d2d2d;
+  margin-bottom: 12px;
+}
+
+.suggestions ul {
+  padding-left: 18px;
+  color: #6c757d;
+  line-height: 1.7;
+}
+
+@media (max-width: 950px) {
+  .availability-header,
+  .schedule-header {
+    flex-direction: column;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .day-tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .availability-layout,
+  .time-grid {
+    grid-template-columns: 1fr;
+  }
+}
