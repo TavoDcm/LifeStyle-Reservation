@@ -1,77 +1,69 @@
 <main class="confirmation-page">
   <section class="confirmation-hero">
     <div class="success-icon">✓</div>
-
     <h1>¡Reserva Confirmada!</h1>
+    <p>Tu cita ha sido procesada y confirmada automáticamente.</p>
 
-    <p>
-      Tu cita ha sido procesada y confirmada automáticamente.
-      Hemos enviado los detalles a tu correo electrónico.
-    </p>
-
-    <article class="confirmation-card">
-      <div class="card-header">
-        <div>
-          <h2>Resumen de la Cita</h2>
-          <span>ID de Referencia: LR-992834</span>
+    @if (reserva) {
+      <article class="confirmation-card">
+        <div class="card-header">
+          <div>
+            <h2>Resumen de la Cita</h2>
+            <span>ID de Referencia: LR-{{ reserva.id }}</span>
+          </div>
+          <strong class="estado-badge">{{ reserva.estado }}</strong>
         </div>
 
-        <strong>Confirmada</strong>
-      </div>
-
-      <div class="detail-row">
-        <div class="detail-icon">✂</div>
-        <div>
-          <span>Servicio</span>
-          <p>Corte de Cabello Premium</p>
+        <div class="detail-row">
+          <div class="detail-icon">✦</div>
+          <div>
+            <span>Servicio</span>
+            <p>{{ reserva.servicio.nombre }}</p>
+          </div>
         </div>
-      </div>
 
-      <div class="detail-row">
-        <div class="detail-icon">📅</div>
-        <div>
-          <span>Fecha</span>
-          <p>Viernes, 24 de Mayo, 2024</p>
+        <div class="detail-row">
+          <div class="detail-icon">📅</div>
+          <div>
+            <span>Fecha</span>
+            <p>{{ formatearFecha() }}</p>
+          </div>
         </div>
-      </div>
 
-      <div class="detail-row">
-        <div class="detail-icon">⏰</div>
-        <div>
-          <span>Hora</span>
-          <p>10:30 AM</p>
+        <div class="detail-row">
+          <div class="detail-icon">⏰</div>
+          <div>
+            <span>Hora</span>
+            <p>{{ reserva.hora }}</p>
+          </div>
         </div>
-      </div>
 
-      <div class="detail-row">
-        <div class="detail-icon">👤</div>
-        <div>
-          <span>Profesional</span>
-          <p>Carlos Mendoza</p>
+        <div class="detail-row">
+          <div class="detail-icon">👤</div>
+          <div>
+            <span>Profesional</span>
+            <p>{{ reserva.profesional.nombre }} {{ reserva.profesional.apellido }}</p>
+          </div>
         </div>
-      </div>
 
-      <div class="detail-row">
-        <div class="detail-icon">📍</div>
-        <div>
-          <span>Ubicación</span>
-          <p>Plaza Fontabella, Zona 10, Ciudad de Guatemala</p>
+        <div class="detail-row">
+          <div class="detail-icon">💰</div>
+          <div>
+            <span>Total</span>
+            <p>Q{{ reserva.servicio.precio }}</p>
+          </div>
         </div>
-      </div>
 
-      <div class="card-actions">
-        <a routerLink="/" class="btn-primary">← Volver al Inicio</a>
-        <a routerLink="/reservar" class="btn-secondary">Ver mis Reservas</a>
-      </div>
-    </article>
-
-    <div class="extra-actions">
-      <button>Descargar PDF</button>
-      <button>Compartir</button>
-    </div>
-
-    <p class="note">
-      ¿Necesitas cambiar algo? Puedes cancelar o reprogramar hasta 24 horas antes de tu cita sin costo adicional.
-    </p>
+        <div class="card-actions">
+          <a routerLink="/" class="btn-primary">← Volver al Inicio</a>
+          <button class="btn-secondary" (click)="volverAReservar()">Nueva Reserva</button>
+        </div>
+      </article>
+    } @else {
+      <article class="confirmation-card empty">
+        <p>No hay información de reserva disponible.</p>
+        <a routerLink="/reservar" class="btn-primary">Hacer una Reserva</a>
+      </article>
+    }
   </section>
 </main>

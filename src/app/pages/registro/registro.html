@@ -1,0 +1,35 @@
+<main class="auth-page">
+  <div class="auth-card">
+    <h1>Crear Cuenta</h1>
+    <p>Únete a LifeStyle Reservation</p>
+
+    @if (error) {
+  <div class="error-msg">{{ error }}</div>
+}
+
+    <form (ngSubmit)="onSubmit()">
+      <label>Nombre</label>
+      <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Tu nombre" required />
+
+      <label>Apellido</label>
+      <input type="text" [(ngModel)]="apellido" name="apellido" placeholder="Tu apellido" required />
+
+      <label>Email</label>
+      <input type="email" [(ngModel)]="email" name="email" placeholder="tu@email.com" required />
+
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="password" name="password" placeholder="Mínimo 6 caracteres" required />
+
+      <label>Teléfono (opcional)</label>
+      <input type="text" [(ngModel)]="telefono" name="telefono" placeholder="55551234" />
+
+      <button type="submit" [disabled]="cargando">
+        {{ cargando ? 'Registrando...' : 'Crear Cuenta' }}
+      </button>
+    </form>
+
+    <p class="auth-link">
+      ¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a>
+    </p>
+  </div>
+</main>
