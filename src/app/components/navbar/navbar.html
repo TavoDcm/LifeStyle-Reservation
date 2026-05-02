@@ -13,8 +13,35 @@
     </nav>
 
     <div class="nav-right">
-      <a href="#" class="help">Ayuda</a>
-      <div class="avatar"></div>
+      @if (auth.isLoggedIn() && usuario) {
+        <div class="user-menu">
+          <button class="avatar-btn" (click)="toggleMenu()">
+            <div class="avatar">{{ getIniciales() }}</div>
+            <span class="user-name">{{ usuario.nombre }}</span>
+            <span class="chevron">{{ menuAbierto ? '▲' : '▼' }}</span>
+          </button>
+
+          @if (menuAbierto) {
+            <div class="dropdown">
+              <div class="dropdown-header">
+                <strong>{{ usuario.nombre }} {{ usuario.apellido }}</strong>
+                <small>{{ usuario.email }}</small>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a routerLink="/reservar" class="dropdown-item" (click)="menuAbierto = false">
+                📅 Mis Reservas
+              </a>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item logout" (click)="logout()">
+                🚪 Cerrar sesión
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <a routerLink="/login" class="btn-login">Iniciar sesión</a>
+        <a routerLink="/registro" class="btn-registro">Registrarse</a>
+      }
     </div>
   </div>
 </header>
