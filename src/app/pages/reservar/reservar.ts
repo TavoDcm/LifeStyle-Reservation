@@ -1,4 +1,4 @@
-import { Component, OnInit, PLATFORM_ID, Inject } from '@angular/core'
+import { Component, OnInit, PLATFORM_ID, Inject, afterNextRender, ChangeDetectorRef } from '@angular/core'
 import { isPlatformBrowser } from '@angular/common'
 import { Router, RouterLink } from '@angular/router'
 import { CommonModule } from '@angular/common'
@@ -22,7 +22,7 @@ export class Reservar implements OnInit {
   servicioSeleccionado: Servicio | null = null
   profesionalSeleccionado: Profesional | null = null
   fechaSeleccionada: string = ''
-  horaSeleccionada: string = ''
+  horaSeleccionada: string | null = null
   notas: string = ''
 
   mesActual: Date = new Date()
@@ -32,66 +32,66 @@ export class Reservar implements OnInit {
   cargando = false
   error = ''
 
-  constructor(
-    private api: ApiService,
-    public auth: AuthService,
-    private router: Router,
-    @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
-
-ngOnInit(): void {
-  this.generarCalendario()
-  console.log('isBrowser:', isPlatformBrowser(this.platformId))
-  if (isPlatformBrowser(this.platformId)) {
-    console.log('Cargando servicios...')
+constructor(
+  private api: ApiService,
+  public auth: AuthService,
+  private router: Router,
+  private cdr: ChangeDetectorRef,
+  @Inject(PLATFORM_ID) private platformId: Object
+) {
+  afterNextRender(() => {
     this.api.getServicios().subscribe({
       next: (data) => {
-        console.log('Servicios recibidos:', data)
         this.servicios = data
+        this.cdr.detectChanges()
       },
-      error: (err) => {
-        console.log('Error:', err)
-        this.error = 'Error al cargar servicios'
-      }
+      error: () => this.error = 'Error al cargar servicios'
     })
-  }
+    this.generarCalendario()
+  })
 }
 
+ngOnInit(): void {}
+
   // El resto de métodos quedan exactamente igual...
-  seleccionarServicio(servicio: Servicio): void {
-    this.servicioSeleccionado = servicio
-    this.profesionalSeleccionado = null
-    this.horaSeleccionada = ''
-    this.horasDisponibles = []
-    this.api.getProfesionalesPorServicio(servicio.id).subscribe({
-      next: (data) => this.profesionales = data
-    })
-  }
+seleccionarServicio(servicio: Servicio): void {
+  this.servicioSeleccionado = servicio
+  this.profesionalSeleccionado = null
+  this.horaSeleccionada = null
+  this.horasDisponibles = []
+  this.api.getProfesionalesPorServicio(servicio.id).subscribe({
+    next: (data) => {
+      this.profesionales = data
+      this.cdr.detectChanges()
+    }
+  })
+}
 
-  seleccionarProfesional(profesional: Profesional): void {
-    this.profesionalSeleccionado = profesional
-    this.horaSeleccionada = ''
-    if (this.fechaSeleccionada) this.cargarHoras()
-  }
+seleccionarProfesional(profesional: Profesional): void {
+  this.profesionalSeleccionado = profesional
+  this.horaSeleccionada = null
+  if (this.fechaSeleccionada) this.cargarHoras()
+}
 
-  seleccionarFecha(dia: number | null): void {
-    if (!dia) return
-    const fecha = new Date(this.mesActual.getFullYear(), this.mesActual.getMonth(), dia)
-    if (fecha < new Date(new Date().setHours(0,0,0,0))) return
-    this.fechaSeleccionada = fecha.toISOString().split('T')[0]
-    this.horaSeleccionada = ''
-    if (this.profesionalSeleccionado) this.cargarHoras()
-  }
+seleccionarFecha(dia: number | null): void {
+  if (!dia) return
+  const fecha = new Date(this.mesActual.getFullYear(), this.mesActual.getMonth(), dia)
+  if (fecha < new Date(new Date().setHours(0,0,0,0))) return
+  this.fechaSeleccionada = fecha.toISOString().split('T')[0]
+  this.horaSeleccionada = null
+  if (this.profesionalSeleccionado) this.cargarHoras()
+}
 
-  cargarHoras(): void {
-    if (!this.profesionalSeleccionado || !this.fechaSeleccionada) return
-    this.api.getHorasDisponibles(this.profesionalSeleccionado.id, this.fechaSeleccionada).subscribe({
-      next: (data) => {
-        this.horasDisponibles = data.horasDisponibles
-        this.horasOcupadas = data.horasOcupadas
-      }
-    })
-  }
+cargarHoras(): void {
+  if (!this.profesionalSeleccionado || !this.fechaSeleccionada) return
+  this.api.getHorasDisponibles(this.profesionalSeleccionado.id, this.fechaSeleccionada).subscribe({
+    next: (data) => {
+      this.horasDisponibles = data.horasDisponibles
+      this.horasOcupadas = data.horasOcupadas
+      this.cdr.detectChanges()
+    }
+  })
+}
 
   mesAnterior(): void {
     this.mesActual = new Date(this.mesActual.getFullYear(), this.mesActual.getMonth() - 1, 1)
@@ -142,10 +142,10 @@ ngOnInit(): void {
     })
   }
 
-  puedeConfirmar(): boolean {
-    return !!this.servicioSeleccionado && !!this.profesionalSeleccionado &&
-      !!this.fechaSeleccionada && !!this.horaSeleccionada
-  }
+puedeConfirmar(): boolean {
+  return !!this.servicioSeleccionado && !!this.profesionalSeleccionado &&
+    !!this.fechaSeleccionada && this.horaSeleccionada !== null && this.horaSeleccionada !== ''
+}
 
   confirmarReserva(): void {
     if (!this.puedeConfirmar()) return
@@ -158,7 +158,7 @@ ngOnInit(): void {
       servicioId: this.servicioSeleccionado!.id,
       profesionalId: this.profesionalSeleccionado!.id,
       fecha: this.fechaSeleccionada,
-      hora: this.horaSeleccionada,
+      hora: this.horaSeleccionada!,
       notas: this.notas
     }).subscribe({
       next: (res) => {

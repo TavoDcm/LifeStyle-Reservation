@@ -56,4 +56,9 @@ export class ApiService {
   crearResena(datos: { reservaId: number; calificacion: number; comentario?: string }): Observable<any> {
     return this.http.post(`${this.apiUrl}/resenas`, datos, { headers: this.headers() })
   }
+  getDisponibilidad(profesionalId: number, dia: string): Observable<any[]> {
+  return this.http.get<any[]>(
+    `${this.apiUrl}/disponibilidad?profesionalId=${profesionalId}&dia=${dia}`
+  )
+}
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit, PLATFORM_ID, Inject } from '@angular/core'
+import { Component, OnInit, PLATFORM_ID, Inject, afterNextRender, ChangeDetectorRef } from '@angular/core'
 import { isPlatformBrowser } from '@angular/common'
 import { CommonModule } from '@angular/common'
 import { RouterLink } from '@angular/router'
@@ -16,23 +16,25 @@ export class Resenas implements OnInit {
   resenas: Resena[] = []
   cargando = true
 
-  constructor(
-    private api: ApiService,
-    public auth: AuthService,
-    @Inject(PLATFORM_ID) private platformId: Object
-  ) {}
+constructor(
+  private api: ApiService,
+  public auth: AuthService,
+  private cdr: ChangeDetectorRef,
+  @Inject(PLATFORM_ID) private platformId: Object
+) {
+  afterNextRender(() => {
+    this.api.getResenas().subscribe({
+      next: (data) => {
+        this.resenas = data
+        this.cargando = false
+        this.cdr.detectChanges()
+      },
+      error: () => this.cargando = false
+    })
+  })
+}
 
-  ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.api.getResenas().subscribe({
-        next: (data) => {
-          this.resenas = data
-          this.cargando = false
-        },
-        error: () => this.cargando = false
-      })
-    }
-  }
+ngOnInit(): void {}
 
   getEstrellas(calificacion: number): string {
     return '★'.repeat(calificacion) + '☆'.repeat(5 - calificacion)

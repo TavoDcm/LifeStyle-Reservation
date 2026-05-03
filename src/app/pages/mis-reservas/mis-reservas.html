@@ -1,0 +1,67 @@
+<main class="mis-reservas-page">
+  <div class="page-header">
+    <h1>Mis Reservas</h1>
+    <p>Historial y gestión de tus citas</p>
+  </div>
+
+@if (cargando) {
+  <div class="loading">Cargando tus reservas...</div>
+} @else if (!auth.isLoggedIn()) {
+  <div class="empty-state">
+    <div class="empty-icon">🔒</div>
+    <h2>Inicia sesión para ver tus reservas</h2>
+    <a routerLink="/login" class="btn-primary">Iniciar sesión</a>
+  </div>
+} @else if (error) {
+  <div class="error-msg">{{ error }}</div>
+} @else if (reservas.length === 0) {
+  <div class="empty-state">
+    <div class="empty-icon">📅</div>
+    <h2>No tienes reservas aún</h2>
+    <p>¡Agenda tu primera cita ahora!</p>
+    <a routerLink="/reservar" class="btn-primary">Hacer una reserva</a>
+  </div>
+} @else {
+  <div class="reservas-grid">
+    @for (reserva of reservas; track reserva.id) {
+      <article class="reserva-card" [class.cancelada]="reserva.estado === 'cancelada'">
+        <div class="card-top">
+          <div class="servicio-info">
+            <h3>{{ reserva.servicio.nombre }}</h3>
+            <p>{{ reserva.profesional.nombre }} {{ reserva.profesional.apellido }}</p>
+          </div>
+          <span class="badge" [class]="getBadgeClass(reserva.estado)">
+            {{ reserva.estado }}
+          </span>
+        </div>
+
+        <div class="card-details">
+          <div class="detail">
+            <span>📅</span>
+            <p>{{ formatearFecha(reserva.fecha) }}</p>
+          </div>
+          <div class="detail">
+            <span>⏰</span>
+            <p>{{ reserva.hora }}</p>
+          </div>
+          <div class="detail">
+            <span>💰</span>
+            <p>Q{{ reserva.servicio.precio }}</p>
+          </div>
+        </div>
+
+        @if (reserva.estado !== 'cancelada') {
+          <div class="card-actions">
+            <button
+              class="btn-cancelar"
+              [disabled]="cancelando === reserva.id"
+              (click)="cancelar(reserva.id)">
+              {{ cancelando === reserva.id ? 'Cancelando...' : 'Cancelar reserva' }}
+            </button>
+          </div>
+        }
+      </article>
+    }
+  </div>
+}
+</main>

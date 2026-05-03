@@ -112,7 +112,7 @@
                 @for (hora of horasDisponibles; track hora) {
                   <button
                     class="available"
-                    [class.selected-hour]="horaSeleccionada === hora"
+                    [class.selected-hour]="horaSeleccionada != null && horaSeleccionada === hora"
                     (click)="horaSeleccionada = hora">
                     {{ hora }}
                   </button>

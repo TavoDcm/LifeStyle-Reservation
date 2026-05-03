@@ -6,6 +6,7 @@ import { Disponibilidad } from './pages/disponibilidad/disponibilidad';
 import { Resenas } from './pages/resenas/resenas';
 import { Login } from './pages/login/login';
 import { Registro } from './pages/registro/registro';
+import { MisReservas } from './pages/mis-reservas/mis-reservas';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -15,5 +16,7 @@ export const routes: Routes = [
   { path: 'resenas', component: Resenas },
   { path: 'login', component: Login },
   { path: 'registro', component: Registro },
-  { path: '**', redirectTo: '' }
+  { path: 'mis-reservas', component: MisReservas },
+  { path: '**', redirectTo: '' },
+
 ];

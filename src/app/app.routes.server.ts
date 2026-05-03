@@ -7,5 +7,6 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'confirmacion', renderMode: RenderMode.Client },
   { path: 'disponibilidad', renderMode: RenderMode.Client },
   { path: 'resenas', renderMode: RenderMode.Client },
+  { path: 'mis-reservas', renderMode: RenderMode.Client },
   { path: '**', renderMode: RenderMode.Prerender },
 ];
