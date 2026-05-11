@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TipoUsuario {
+  invitado
+  cliente
+}
+
+enum DiaSemana {
+  lunes
+  martes
+  miercoles
+  jueves
+  viernes
+  sabado
+  domingo
+}
+
+enum EstadoSlot {
+  disponible
+  bloqueado
+}
+
+enum EstadoReserva {
+  pendiente
+  confirmada
+  cancelada
+}
+
+model Usuario {
+  id            Int          @id @default(autoincrement())
+  nombre        String       @db.VarChar(100)
+  apellido      String       @db.VarChar(100)
+  email         String       @unique @db.VarChar(150)
+  passwordHash  String?      @db.VarChar(255)
+  tipo          TipoUsuario  @default(cliente)
+  telefono      String?      @db.VarChar(20)
+  createdAt     DateTime     @default(now())
+  reservas      Reserva[]
+  resenas       Resena[]
+}
+
+model Categoria {
+  id          Int        @id @default(autoincrement())
+  nombre      String     @db.VarChar(100)
+  descripcion String?    @db.Text
+  servicios   Servicio[]
+}
+
+model Servicio {
+  id               Int                    @id @default(autoincrement())
+  categoriaId      Int
+  nombre           String                 @db.VarChar(150)
+  descripcion      String?                @db.Text
+  duracionMinutos  Int
+  precio           Decimal                @db.Decimal(8, 2)
+  activo           Boolean                @default(true)
+  categoria        Categoria              @relation(fields: [categoriaId], references: [id])
+  profesionales    ProfesionalServicio[]
+  reservas         Reserva[]
+}
+
+model Profesional {
+  id            Int                    @id @default(autoincrement())
+  nombre        String                 @db.VarChar(100)
+  apellido      String                 @db.VarChar(100)
+  especialidad  String                 @db.VarChar(150)
+  fotoUrl       String?                @db.VarChar(255)
+  activo        Boolean                @default(true)
+  servicios     ProfesionalServicio[]
+  disponibilidad Disponibilidad[]
+  reservas      Reserva[]
+}
+
+model ProfesionalServicio {
+  profesionalId  Int
+  servicioId     Int
+  profesional    Profesional  @relation(fields: [profesionalId], references: [id])
+  servicio       Servicio     @relation(fields: [servicioId], references: [id])
+
+  @@id([profesionalId, servicioId])
+}
+
+model Disponibilidad {
+  id             Int         @id @default(autoincrement())
+  profesionalId  Int
+  diaSemana      DiaSemana
+  horaInicio     String      @db.VarChar(5)
+  horaFin        String      @db.VarChar(5)
+  estado         EstadoSlot  @default(disponible)
+  profesional    Profesional @relation(fields: [profesionalId], references: [id])
+}
+
+model Reserva {
+  id             Int            @id @default(autoincrement())
+  usuarioId      Int
+  servicioId     Int
+  profesionalId  Int
+  fecha          DateTime       @db.Date
+  hora           String         @db.VarChar(5)
+  estado         EstadoReserva  @default(pendiente)
+  notas          String?        @db.Text
+  createdAt      DateTime       @default(now())
+  usuario        Usuario        @relation(fields: [usuarioId], references: [id])
+  servicio       Servicio       @relation(fields: [servicioId], references: [id])
+  profesional    Profesional    @relation(fields: [profesionalId], references: [id])
+  resena         Resena?
+}
+
+model Resena {
+  id            Int       @id @default(autoincrement())
+  usuarioId     Int
+  reservaId     Int       @unique
+  calificacion  Int
+  comentario    String?   @db.Text
+  createdAt     DateTime  @default(now())
+  usuario       Usuario   @relation(fields: [usuarioId], references: [id])
+  reserva       Reserva   @relation(fields: [reservaId], references: [id])
+}
